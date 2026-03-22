@@ -1,0 +1,60 @@
+% Workaround for occasional PDF.js dynamic worker import issues in some browsers/CSPs.
+% If you still see "Setting up fake worker failed", try refreshing the page.
+\documentclass{beamer}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{amsfonts,amsmath,oldgerm}
+\usetheme{sintef}
+\usepackage{qrcode}
+\usepackage{ragged2e} 
+\usepackage{translator}
+
+\usepackage{pgfgantt}
+\uselanguage{Portuguese}
+\languagepath{Portuguese}
+\providetranslation[to=Portuguese]{June}{Junho}
+\providetranslation[to=Portuguese]{Monday}{Segunda}
+
+
+\newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
+
+\usefonttheme[onlymath]{serif}
+
+\titlebackground*{layout/backgrounds/background.pdf}
+
+% adicionar o numero na lista final da apresentação
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+
+\newcommand{\hrefcol}[2]{\textcolor{cyan}{\href{#1}{#2}}}
+
+\title{Reunião de Acompanhamento do Projeto}
+\subtitle{Apresentação do modelo de Rede Neural}
+\course{Projeto - Degradação de barreiras e modelagem probabilística de acidentes de SePro}
+%\author{João Pedro Alcantara Gomes}
+%\IDnumber{\href{mailto:joao.gomes@lps.ufrj.br}{joao.gomes@lps.ufrj.br}}
+\author{
+  João Pedro Alcantara Gomes \href{mailto:joao.gomes@lps.ufrj.br}{joao.gomes@lps.ufrj.br}\\
+}
+
+\begin{document}
+
+\definecolor{marker_color}{RGB}{77,201,232}
+\definecolor{marker_done_color}{RGB}{45,115,133}
+\definecolor{finish_color}{RGB}{232,166,60}
+\definecolor{workshop_color}{RGB}{255,0,0}
+
+\newcommand{\ganttchartyear}{\number\year}
+\newcommand{\ganttchartmonth}{\ifnum\month<10 0\fi\number\month} 
+
+
+\maketitle
+\input{body/2026_01_22/main}
+
+
+
+
+
+
+\backmatter
+\end{document}
+

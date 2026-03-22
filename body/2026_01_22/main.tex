@@ -1,0 +1,145 @@
+
+\begin{frame}{Contexto}
+    \begin{itemize}
+        \item \textbf{Objetivo:} Comparar as diferentes arquiteturas de redes neurais para chegarmos a uma conclusão de qual ou quais deveremos utilizar/testar quando recebermos os dados reais.
+        \item \textbf{Arquiteturas analisadas:}
+            \begin{itemize}
+                \item Multicamadas comum (MLP)
+                \item MLP fusionada
+                \item Convolucional (CNN)
+                \item Long Short-Term Memory (LSTM)
+            \end{itemize}
+        \item \textbf{Métodos de avaliação:}
+            \begin{itemize}
+                \item MSE: Média dos erros ao quadrado
+                \item MAE: Média dos erros em valor absoluto
+                \item: MAPE: Erro percentual médio
+                \item R2: Coeficiente de Determinação. Quanto da variação do sensor o modelo consegue explicar
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Hiperparâmetros}
+    \begin{table}[h]
+\centering
+\caption{Hiperparâmetros comuns aos modelos}
+\label{tab:hiperparametros}
+\begin{tabular}{lc}
+\hline
+\textbf{Hiperparâmetro} & \textbf{Valor} \\
+\hline
+Épocas máximas        & 5000 \\
+Folds (splits)        & 10   \\
+Batch size            & 128  \\
+Early stopping patience & 20 \\
+Otimizador            & Adam \\
+Learning rate         & $1 \times 10^{-3}$ \\
+\hline
+\end{tabular}
+\end{table}
+\end{frame}
+\begin{frame}{Comparação}
+    \begin{table}[htbp]
+        \caption{Resultados de validação por modelo}
+        \label{tab:resultados}
+        \resizebox{\columnwidth}{!}{%
+        \begin{tabular}{|l|c|c|c|c|}
+            \hline
+            & \textbf{MLP\_v1} & \textbf{MLP\_v2} & \textbf{CNN\_v1} & \textbf{LSTM\_v1} \\
+            \hline
+            Val MSE  & $0.2253 \pm 0.1733$ & $0.1394 \pm 0.1150$ & $1.3937 \pm 3.8266$ & $\mathbf{0.1105 \pm 0.0600}$ \\
+            \hline
+            Val MAE  & $0.3307 \pm 0.0695$ & $0.2384 \pm 0.0654$ & $0.2513 \pm 0.0816$ & $\mathbf{0.2342 \pm 0.0660}$ \\
+            \hline
+            Val MAPE & $3.0432 \pm 3.4347$ & $2.3250 \pm 1.5275$ & $\mathbf{2.0974 \pm 1.1333}$ & $2.3833 \pm 1.5024$ \\
+            \hline
+            Val R²   & $0.5022 \pm 0.2708$ & $0.7038 \pm 0.1745$ & $-1.5631 \pm 6.8131$ & $\mathbf{0.7574 \pm 0.0618}$ \\
+            \hline
+        \end{tabular}}
+    \end{table}
+    
+\end{frame}
+
+\begin{frame} {Plots MLP Comum}
+    \centering
+    \includegraphics[width=\textwidth]{body/2026_01_22/figures/loss_history_mlp_v1.pdf}
+\end{frame}
+
+\begin{frame} {Plots MLP Comum}
+    \centering
+    \includegraphics[width=0.7\textwidth]{body/2026_01_22/figures/y_vs_yhat_val_mlp_v1.pdf}
+\end{frame}
+
+\begin{frame} {Plots MLP Comum}
+    \centering
+    \includegraphics[width=0.7\textwidth]{body/2026_01_22/figures/error_histogram_val_mlp_v1.pdf}
+\end{frame}
+
+
+
+\begin{frame} {Plots MLP Fusionada}
+    \centering
+    \includegraphics[width=\textwidth]{body/2026_01_22/figures/loss_history_mlp_v2.pdf}
+\end{frame}
+
+\begin{frame} {Plots MLP Fusionada}
+    \centering
+    \includegraphics[width=0.7\textwidth]{body/2026_01_22/figures/y_vs_yhat_val_mlp_v2.pdf}
+\end{frame}
+
+\begin{frame} {Plots MLP Fusionada}
+    \centering
+    \includegraphics[width=0.7\textwidth]{body/2026_01_22/figures/error_histogram_val_mlp_v2.pdf}
+\end{frame}
+
+\begin{frame} {Plots CNN}
+    \centering
+    \includegraphics[width=\textwidth]{body/2026_01_22/figures/loss_history.pdf}
+\end{frame}
+
+\begin{frame} {Plots CNN}
+    \centering
+    \includegraphics[width=0.7\textwidth]{body/2026_01_22/figures/y_vs_yhat_val.pdf}
+\end{frame}
+
+\begin{frame} {Plots CNN}
+    \centering
+    \includegraphics[width=0.7\textwidth]{body/2026_01_22/figures/error_histogram_val.pdf}
+\end{frame}
+
+
+\begin{frame} {Plots LSTM}
+    \centering
+    \includegraphics[width=\textwidth]{body/2026_01_22/figures/loss_history_lstm.pdf}
+\end{frame}
+
+\begin{frame} {Plots LSTM}
+    \centering
+    \includegraphics[width=0.7\textwidth]{body/2026_01_22/figures/y_vs_yhat_val_LSTM.pdf}
+\end{frame}
+
+\begin{frame} {Plots LSTM}
+    \centering
+    \includegraphics[width=0.7\textwidth]{body/2026_01_22/figures/error_histogram_val_LSTM.pdf}
+\end{frame}
+
+
+
+
+\begin{frame}{Conclusão}
+    \begin{itemize}
+        \item Com os resultados apresentados, concluímos que a MLP Fusionada superou a MLP Comum em todas as métricas avaliadas, demonstrando que o processamento independente por feature agrega valor ao modelo;
+        \item O LSTM obteve o melhor desempenho geral, com menor val\_MSE (0.1105), menor val\_MAE (0.2342) e maior val\_R² (0.7574), indicando que a memória temporal contribui significativamente para a predição de séries temporais;
+        \item A CNN apresentou val\_R² negativo, sugerindo que o modelo não convergiu adequadamente;
+        \item A partir disso concluo que o LSTM é o melhor modelo até o momento.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}{Próximos Passos}
+    \begin{itemize}
+        \item Construir uma nova classe com o modelo GRU (\textit{Gated Recurrent Unit}), treiná-la nas mesmas condições dos demais modelos e adicioná-la à comparação, verificando se a simplicidade arquitetural em relação ao LSTM impacta significativamente o desempenho preditivo.
+    \end{itemize}  
+\end{frame}
+
